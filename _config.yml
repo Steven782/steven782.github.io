@@ -1,0 +1,22 @@
+title: Steven Lab
+description: 记录工程实践、项目实验和踩过的坑。
+url: https://steven782.github.io
+lang: zh-CN
+timezone: Asia/Shanghai
+markdown: kramdown
+permalink: /posts/:slug/
+
+plugins:
+  - jekyll-feed
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

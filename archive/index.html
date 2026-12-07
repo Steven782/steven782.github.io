@@ -1,0 +1,19 @@
+---
+layout: default
+title: 文章
+---
+<section class="shell page-shell" aria-labelledby="archive-title">
+  <div class="section-heading archive-heading">
+    <h1 id="archive-title">文章归档</h1>
+    <span class="archive-count">{{ site.posts.size }} 篇</span>
+  </div>
+  {% assign years = site.posts | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+  {% for year in years %}
+    <section class="archive-year" aria-labelledby="year-{{ year.name }}">
+      <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+      {% include post-list.html posts=year.items limit=year.items.size %}
+    </section>
+  {% else %}
+    <p>文章发布后会出现在这里。</p>
+  {% endfor %}
+</section>
